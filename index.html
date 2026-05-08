@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Christina — warm café SVG animation</title>
+  <meta name="description" content="Тёплая современная SVG-анимация по мотивам фото: уютное кафе, смартфон, Wi‑Fi glow и мягкий параллакс." />
+  <meta property="og:title" content="Christina — SVG surprise" />
+  <meta property="og:description" content="Стильная анимированная SVG-сцена в тёплом кафе." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#21140f" />
+  <style>
+    :root { color-scheme: dark; --bg:#130c0a; --cream:#ffe3b0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 187, 92, .22), transparent 34%),
+        radial-gradient(circle at 80% 90%, rgba(255, 87, 160, .16), transparent 36%),
+        linear-gradient(145deg, #0b0706, #21120d 52%, #090607);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    main { width: min(96vw, 880px); padding: 22px; }
+    .frame {
+      position: relative;
+      border-radius: 32px;
+      padding: clamp(10px, 2vw, 18px);
+      background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.035));
+      box-shadow: 0 34px 90px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.22);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+    .frame::before {
+      content:"";
+      position:absolute; inset:-30%;
+      background: conic-gradient(from 120deg, transparent, rgba(255,214,140,.20), transparent, rgba(255,88,157,.16), transparent);
+      animation: aura 12s linear infinite;
+      pointer-events:none;
+    }
+    .stage {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #21140f;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+    }
+    svg { display:block; width:100%; height:auto; }
+    .caption {
+      display:flex; justify-content:space-between; gap:14px; align-items:center;
+      color: rgba(255,239,211,.88);
+      margin-top: 14px;
+      font-size: clamp(13px, 1.8vw, 15px);
+      letter-spacing: .02em;
+    }
+    .badge {
+      border:1px solid rgba(255,227,176,.24);
+      border-radius:999px;
+      padding:8px 12px;
+      background:rgba(255,255,255,.06);
+      color:var(--cream);
+      white-space:nowrap;
+    }
+    @keyframes aura { to { transform: rotate(1turn); } }
+    @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="frame" aria-label="SVG animation">
+    <div class="stage">
+      <svg viewBox="0 0 900 1200" role="img" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="title">Тёплая SVG-анимация в кафе</title>
+        <desc id="desc">Стилизованная девушка в уютном кафе за столом со смартфоном, деревянная стена, таблички, Wi-Fi волны и мягкое свечение.</desc>
+        <defs>
+          <linearGradient id="wall" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#8c5b35"/><stop offset=".45" stop-color="#b57945"/><stop offset="1" stop-color="#5b351f"/>
+          </linearGradient>
+          <linearGradient id="table" x1="0" x2="1">
+            <stop offset="0" stop-color="#7b4a25"/><stop offset=".55" stop-color="#d39355"/><stop offset="1" stop-color="#5b321b"/>
+          </linearGradient>
+          <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#ffd2b5"/><stop offset="1" stop-color="#e59b7b"/>
+          </linearGradient>
+          <radialGradient id="phoneGlow" cx="50%" cy="45%" r="65%">
+            <stop offset="0" stop-color="#bdf4ff" stop-opacity="1"/>
+            <stop offset=".44" stop-color="#55c6ff" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#2a5fff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="10"/>
+          </filter>
+          <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".36"/>
+          </filter>
+          <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <pattern id="grain" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M0 18 C18 8 42 8 80 20 M0 50 C25 40 52 42 80 55" fill="none" stroke="#3b2115" stroke-opacity=".24" stroke-width="2"/>
+            <circle cx="24" cy="38" r="3" fill="#2d180f" opacity=".16"/>
+          </pattern>
+          <style><![CDATA[
+            .float { animation: float 4.8s ease-in-out infinite; transform-origin: 450px 690px; }
+            .hair { animation: hair 5.8s ease-in-out infinite; transform-origin: 450px 410px; }
+            .phoneAura { animation: pulse 2.15s ease-in-out infinite; transform-origin:center; }
+            .wifi1 { animation: wifi 2.4s ease-out infinite; opacity:0; transform-origin:450px 152px; }
+            .wifi2 { animation: wifi 2.4s ease-out .45s infinite; opacity:0; transform-origin:450px 152px; }
+            .wifi3 { animation: wifi 2.4s ease-out .9s infinite; opacity:0; transform-origin:450px 152px; }
+            .spark { animation: sparkle 3s ease-in-out infinite; transform-origin:center; }
+            .spark.b { animation-delay:.8s; } .spark.c { animation-delay:1.5s; }
+            .steam { animation: steam 4.5s ease-in-out infinite; opacity:.0; }
+            .blink { animation: blink 5.5s ease-in-out infinite; transform-origin:center; }
+            .parallaxBack { animation: driftBack 10s ease-in-out infinite; }
+            .parallaxFront { animation: driftFront 8s ease-in-out infinite; }
+            @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+            @keyframes hair { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-1.2deg)} }
+            @keyframes pulse { 0%,100%{opacity:.55; transform:scale(.94)} 50%{opacity:1; transform:scale(1.08)} }
+            @keyframes wifi { 0%{opacity:0; transform:scale(.72)} 18%{opacity:.9} 100%{opacity:0; transform:scale(1.35)} }
+            @keyframes sparkle { 0%,100%{opacity:.25; transform:scale(.65) rotate(0deg)} 50%{opacity:1; transform:scale(1.1) rotate(35deg)} }
+            @keyframes steam { 0%{opacity:0; transform:translateY(16px)} 35%{opacity:.65} 100%{opacity:0; transform:translateY(-44px)} }
+            @keyframes blink { 0%,92%,100%{transform:scaleY(1)} 95%{transform:scaleY(.08)} }
+            @keyframes driftBack { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-10px)} }
+            @keyframes driftFront { 0%,100%{transform:translateX(0)} 50%{transform:translateX(12px)} }
+          ]]></style>
+        </defs>
+
+        <rect width="900" height="1200" fill="#160d0a"/>
+        <g class="parallaxBack">
+          <rect x="0" y="0" width="900" height="760" fill="url(#wall)"/>
+          <rect x="0" y="0" width="900" height="760" fill="url(#grain)" opacity=".72"/>
+          <g opacity=".28" stroke="#402414" stroke-width="5">
+            <path d="M78 0v760M188 0v760M308 0v760M432 0v760M548 0v760M672 0v760M786 0v760"/>
+          </g>
+          <ellipse cx="450" cy="410" rx="510" ry="360" fill="#ffd17d" opacity=".10" filter="url(#soft)"/>
+        </g>
+
+        <g filter="url(#shadow)">
+          <rect x="314" y="76" width="272" height="94" rx="22" fill="#171514"/>
+          <text x="450" y="116" text-anchor="middle" fill="#f8f2e8" font-family="ui-sans-serif, system-ui" font-weight="800" font-size="30">Wi‑Fi</text>
+          <text x="450" y="146" text-anchor="middle" fill="#f8f2e8" font-family="ui-sans-serif, system-ui" font-size="18" letter-spacing="2">FREE INSIDE</text>
+          <path class="wifi1" d="M390 168a88 88 0 0 1 120 0" fill="none" stroke="#9fefff" stroke-width="8" stroke-linecap="round" filter="url(#glow)"/>
+          <path class="wifi2" d="M370 185a118 118 0 0 1 160 0" fill="none" stroke="#9fefff" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+          <path class="wifi3" d="M350 205a150 150 0 0 1 200 0" fill="none" stroke="#9fefff" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+        </g>
+
+        <g transform="rotate(-5 174 245)" filter="url(#shadow)">
+          <rect x="86" y="202" width="178" height="82" rx="18" fill="#ff8bb1"/>
+          <text x="175" y="254" text-anchor="middle" fill="#fff7fb" font-family="ui-sans-serif, system-ui" font-weight="900" font-size="32">Women</text>
+        </g>
+        <g transform="rotate(6 720 250)" filter="url(#shadow)">
+          <rect x="654" y="212" width="132" height="58" rx="14" fill="#f4ce49"/>
+          <path d="M686 242h68" stroke="#201610" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="760" cy="242" r="7" fill="#201610"/>
+        </g>
+
+        <g class="float" filter="url(#shadow)">
+          <ellipse cx="450" cy="715" rx="252" ry="252" fill="#4b2517" opacity=".18"/>
+          <path d="M268 685c18-122 54-200 105-236 45-31 109-34 157-5 62 37 96 121 113 242Z" fill="#141211"/>
+          <path d="M333 667c16-94 42-143 84-166 32-18 78-16 108 4 44 30 68 86 79 162Z" fill="#23201e"/>
+          <g class="hair">
+            <path d="M323 398c8-83 63-142 139-142 76 0 132 55 139 136 6 70-26 126-52 164-28-42-41-86-27-134-40 45-92 52-145 32-10 45-25 76-54 102-29-49-35-100-30-158Z" fill="#3b2118"/>
+            <path d="M347 386c24-71 78-106 136-96 46 8 78 38 92 90-70-28-156-30-228 6Z" fill="#5a3325" opacity=".6"/>
+          </g>
+          <ellipse cx="454" cy="414" rx="85" ry="104" fill="url(#skin)"/>
+          <path d="M375 399c34 14 100 12 159-23 10 25 12 61 8 91-12-66-36-86-70-82-45 6-73 7-97 14Z" fill="#432419" opacity=".78"/>
+          <g class="blink">
+            <path d="M418 427q18-12 36 0" stroke="#3b2118" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M480 427q18-12 36 0" stroke="#3b2118" stroke-width="7" stroke-linecap="round" fill="none"/>
+          </g>
+          <path d="M430 480q28 24 61 0" stroke="#b95c58" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="396" cy="466" r="22" fill="#ff8d95" opacity=".22"/>
+          <circle cx="522" cy="466" r="22" fill="#ff8d95" opacity=".22"/>
+
+          <path d="M280 700c28-78 82-128 153-139h43c70 10 124 62 150 139l38 170H242Z" fill="#121010"/>
+          <path d="M368 590c42 40 104 43 152 0 2 78-30 132-76 132s-78-54-76-132Z" fill="#1d1a18"/>
+
+          <path d="M284 729c72-28 132-36 166-3 12 12 16 36 1 47-50-11-107 1-164 22Z" fill="url(#skin)"/>
+          <path d="M616 729c-72-28-132-36-166-3-12 12-16 36-1 47 50-11 107 1 164 22Z" fill="url(#skin)"/>
+          <g>
+            <ellipse class="phoneAura" cx="450" cy="747" rx="118" ry="92" fill="url(#phoneGlow)" filter="url(#soft)"/>
+            <rect x="374" y="650" width="152" height="218" rx="30" fill="#16191d" transform="rotate(-2 450 760)"/>
+            <rect x="389" y="674" width="122" height="170" rx="19" fill="#09131a" transform="rotate(-2 450 760)"/>
+            <rect x="399" y="690" width="102" height="132" rx="16" fill="#76e5ff" opacity=".62" transform="rotate(-2 450 760)"/>
+            <path d="M412 720h78M410 750h82M414 780h62" stroke="#e9fbff" stroke-width="8" stroke-linecap="round" opacity=".65" transform="rotate(-2 450 760)"/>
+          </g>
+        </g>
+
+        <g class="parallaxFront">
+          <path d="M0 790C170 745 728 745 900 790v410H0Z" fill="url(#table)"/>
+          <path d="M0 812C210 775 690 775 900 812" stroke="#f0b66c" stroke-opacity=".28" stroke-width="9" fill="none"/>
+          <rect x="0" y="790" width="900" height="410" fill="url(#grain)" opacity=".42"/>
+          <ellipse cx="150" cy="1030" rx="170" ry="52" fill="#ead0b1" opacity=".15"/>
+          <ellipse cx="150" cy="1028" rx="118" ry="34" fill="#fff5e6" opacity=".30"/>
+          <rect x="652" y="918" width="156" height="72" rx="22" fill="#fff1dd" opacity=".75" transform="rotate(-8 730 954)"/>
+          <path d="M681 948h96" stroke="#d4aa7f" stroke-width="5" stroke-linecap="round" transform="rotate(-8 730 954)" opacity=".55"/>
+          <path class="steam" d="M188 942c-30-36 28-46 0-86" fill="none" stroke="#fff2d9" stroke-width="8" stroke-linecap="round"/>
+          <path class="steam" style="animation-delay:1.2s" d="M130 954c-24-32 18-48-8-82" fill="none" stroke="#fff2d9" stroke-width="7" stroke-linecap="round"/>
+        </g>
+
+        <g filter="url(#glow)">
+          <path class="spark" d="M706 384l11 25 26 10-26 10-11 25-11-25-26-10 26-10Z" fill="#fff1a5"/>
+          <path class="spark b" d="M210 356l8 18 18 7-18 7-8 18-8-18-18-7 18-7Z" fill="#ff9ac4"/>
+          <path class="spark c" d="M640 668l7 15 16 6-16 6-7 15-7-15-16-6 16-6Z" fill="#9cefff"/>
+        </g>
+
+        <rect x="20" y="20" width="860" height="1160" rx="34" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="caption">
+      <span>Тёплый café‑портрет · SVG · glow · parallax</span>
+      <span class="badge">made to surprise ✨</span>
+    </div>
+  </section>
+</main>
+</body>
+</html>
